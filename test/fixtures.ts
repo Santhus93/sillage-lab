@@ -5,7 +5,12 @@
 // das funções puras de src/data/producao.ts.
 // ============================================================
 
-import type { IEmbalagem, IFormula, IMateriaPrima } from '../src/models';
+import type {
+  IEmbalagem,
+  IFormula,
+  ILote,
+  IMateriaPrima,
+} from '../src/models';
 
 const CRIADO_EM = '2026-01-01T12:00:00.000Z';
 
@@ -52,6 +57,23 @@ export function criarEmbalagem(over: Partial<IEmbalagem> = {}): IEmbalagem {
     estoqueAtual: 10,
     estoqueMinimo: 0,
     ativo: true,
+    criadoEm: CRIADO_EM,
+    atualizadoEm: CRIADO_EM,
+    ...over,
+  };
+}
+
+export function criarLote(over: Partial<ILote> = {}): ILote {
+  return {
+    id: 'lote-1',
+    codigo: 'LOT-20260601-001',
+    perfumeId: 'p-1',
+    formulaId: 'f-1',
+    volumeMl: 100,
+    dataProducao: CRIADO_EM,
+    maceracaoDias: 30,
+    dataPrevista: CRIADO_EM,
+    marcos: [],
     criadoEm: CRIADO_EM,
     atualizadoEm: CRIADO_EM,
     ...over,
